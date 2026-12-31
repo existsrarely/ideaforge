@@ -1,7 +1,7 @@
 import type { Config } from './config.ts';
 import { openDatabase } from './db/database.ts';
 import { createRoutes } from './http/routes.ts';
-import { createApp } from './http/server.ts';
+import { createApp, createHandler } from './http/server.ts';
 import { createCollaborationService } from './services/collaboration.ts';
 import { createCommunityService } from './services/community.ts';
 import { createNotificationService } from './services/notifications.ts';
@@ -19,5 +19,11 @@ export function buildApp(config: Config) {
     notifications: createNotificationService(db),
   };
   const routes = createRoutes(services);
-  return { db, services, routes, server: createApp(config, services, routes) };
+  return {
+    db,
+    services,
+    routes,
+    handler: createHandler(config, services, routes),
+    server: createApp(config, services, routes),
+  };
 }

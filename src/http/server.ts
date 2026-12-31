@@ -78,7 +78,9 @@ function send(response: ServerResponse, reply: Reply): void {
   response.end(JSON.stringify(reply.body));
 }
 
-export function createApp(config: Config, services: Services, routes: Route[]): Server {
+export type RequestHandler = (request: IncomingMessage, response: ServerResponse) => Promise<void>;
+
+export function createHandler(config: Config, services: Services, routes: Route[]): RequestHandler {
   const limiters = {
     auth: new RateLimiter(config.authRateLimit, RATE_WINDOW_MS),
     write: new RateLimiter(config.writeRateLimit, RATE_WINDOW_MS),
@@ -172,7 +174,12 @@ export function createApp(config: Config, services: Services, routes: Route[]): 
     }
   }
 
-  const server = createServer((request, response) => void handle(request, response));
+  return handle;
+}
+
+export function createApp(config: Config, services: Services, routes: Route[]): Server {
+  const handler = createHandler(config, services, routes);
+  const server = createServer((request, response) => void handler(request, response));
   server.requestTimeout = 30_000;
   return server;
 }
