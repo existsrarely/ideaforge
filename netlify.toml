@@ -4,7 +4,7 @@
 
 [functions]
   node_bundler = "none"
-  included_files = ["src/**", "public/**"]
+  included_files = ["src/**", "public/**", "package.json"]
 
 [[redirects]]
   from = "/api/*"
