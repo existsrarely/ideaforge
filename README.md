@@ -5,8 +5,10 @@
 IdeaForge is a community-driven platform where people share real-world problems and developers
 discover, discuss and build solutions.
 
-> **Status:** early development (0.1.0). This repository contains the backend API. There is no
-> website or mobile app yet, and no hosted deployment.
+> **Status:** early development (0.1.0). Try the public demo at
+> [ideaforge-bet2.netlify.app](https://ideaforge-bet2.netlify.app/). The free demo may sleep and
+> its demo data can reset when it restarts, so do not post private or sensitive information. There
+> is no mobile app yet.
 
 ## Quick start
 
