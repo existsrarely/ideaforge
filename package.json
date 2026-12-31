@@ -1,0 +1,29 @@
+{
+  "name": "ideaforge",
+  "version": "0.1.0",
+  "description": "Discover problems. Forge solutions. A community API for real-world problems.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/main.ts",
+    "dev": "node --env-file-if-exists=.env --watch src/main.ts",
+    "reset-password": "node --env-file-if-exists=.env scripts/reset-password.ts",
+    "make-admin": "node --env-file-if-exists=.env scripts/make-admin.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint --max-warnings 0 .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "eslint": "10.16.0",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3"
+  }
+}
