@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { join } from 'node:path';
 import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 import type { Config } from '../config.ts';
 import { AppError, invalid, notFound, unauthorized } from '../lib/errors.ts';
@@ -6,6 +8,7 @@ import { RateLimiter } from '../lib/rateLimiter.ts';
 import type { Actor } from '../services/users.ts';
 import type { Reply, Route, Services } from './routes.ts';
 
+const INDEX_HTML = readFileSync(join(process.cwd(), 'public', 'index.html'), 'utf8');
 const MAX_BODY_BYTES = 64 * 1024;
 const RATE_WINDOW_MS = 60_000;
 
@@ -138,6 +141,19 @@ export function createApp(config: Config, services: Services, routes: Route[]): 
       response.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type');
       response.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE');
       response.setHeader('Access-Control-Expose-Headers', 'Retry-After');
+    }
+    const pathname = new URL(`http://localhost${request.url ?? '/'}`).pathname;
+    if (
+      (request.method === 'GET' || request.method === 'HEAD') &&
+      (pathname === '/' || pathname === '/index.html')
+    ) {
+      response.setHeader(
+        'Content-Security-Policy',
+        "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; frame-ancestors 'none'",
+      );
+      response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      response.end(request.method === 'HEAD' ? undefined : INDEX_HTML);
+      return;
     }
     try {
       send(response, await dispatch(request, response));
