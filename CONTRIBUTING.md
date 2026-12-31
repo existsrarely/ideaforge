@@ -21,3 +21,10 @@ Use short, imperative messages with a type prefix, for example `feat: add commen
 - Validate all input and check permissions on the server.
 - Do not add runtime dependencies without discussing why in an issue.
 - Never commit `.env` files, databases or secrets.
+
+## New to the project?
+
+- Start with the [good first issues](https://github.com/existsrarely/ideaforge/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) — each one explains the why, the scope and the acceptance criteria.
+- Ask setup or roadmap questions in [Discussions](https://github.com/existsrarely/ideaforge/discussions) rather than opening an issue.
+- Comment on an issue before starting work so effort is not duplicated; if you get stuck, say so on the issue and someone will help you unblock.
+- Please follow the [Code of Conduct](CODE_OF_CONDUCT.md) in issues, pull requests and discussions.
